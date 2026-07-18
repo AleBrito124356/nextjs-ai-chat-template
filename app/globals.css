@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: theme("colors.zinc.200");
+  }
+  .dark * {
+    border-color: theme("colors.zinc.800");
+  }
+
+  /* Comfortable, quiet scrollbars that match the two themes. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.zinc.300") transparent;
+  }
+  .dark .scrollbar-thin {
+    scrollbar-color: theme("colors.zinc.700") transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme("colors.zinc.300");
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme("colors.zinc.700");
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Streaming caret                                                            */
+/* -------------------------------------------------------------------------- */
+.stream-caret {
+  display: inline-block;
+  width: 0.5ch;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background-color: theme("colors.blue.600");
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rendered Markdown                                                          */
+/* -------------------------------------------------------------------------- */
+.markdown {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.markdown > *:first-child {
+  margin-top: 0;
+}
+.markdown > *:last-child {
+  margin-bottom: 0;
+}
+.markdown p {
+  margin: 0.75rem 0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin: 1.4rem 0 0.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.markdown h1 {
+  font-size: 1.4rem;
+}
+.markdown h2 {
+  font-size: 1.2rem;
+}
+.markdown h3 {
+  font-size: 1.05rem;
+}
+.markdown ul,
+.markdown ol {
+  margin: 0.75rem 0;
+  padding-left: 1.4rem;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li {
+  margin: 0.25rem 0;
+}
+.markdown li > ul,
+.markdown li > ol {
+  margin: 0.25rem 0;
+}
+.markdown a {
+  color: theme("colors.blue.600");
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dark .markdown a {
+  color: theme("colors.blue.400");
+}
+.markdown blockquote {
+  margin: 0.9rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid theme("colors.zinc.300");
+  color: theme("colors.zinc.600");
+}
+.dark .markdown blockquote {
+  border-left-color: theme("colors.zinc.700");
+  color: theme("colors.zinc.400");
+}
+.markdown hr {
+  margin: 1.4rem 0;
+  border: 0;
+  border-top: 1px solid theme("colors.zinc.200");
+}
+.dark .markdown hr {
+  border-top-color: theme("colors.zinc.800");
+}
+
+/* GFM tables */
+.markdown table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+.markdown thead {
+  background-color: theme("colors.zinc.50");
+}
+.dark .markdown thead {
+  background-color: theme("colors.zinc.900");
+}
+.markdown th,
+.markdown td {
+  border: 1px solid theme("colors.zinc.200");
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.dark .markdown th,
+.dark .markdown td {
+  border-color: theme("colors.zinc.800");
+}
+.markdown th {
+  font-weight: 600;
+}
+
+/* Inline code */
+.markdown .md-inline-code {
+  border-radius: 0.3rem;
+  background-color: theme("colors.zinc.100");
+  padding: 0.1rem 0.35rem;
+  font-family: theme("fontFamily.mono");
+  font-size: 0.85em;
+  color: theme("colors.zinc.800");
+}
+.dark .markdown .md-inline-code {
+  background-color: theme("colors.zinc.800");
+  color: theme("colors.zinc.100");
+}
+
+/* Fenced code blocks are wrapped by the Pre component; strip default spacing. */
+.markdown pre {
+  margin: 0;
+}
+.markdown pre code {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: transparent;
+  padding: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* highlight.js token colors (self-contained, light + dark)                   */
+/* rehype-highlight adds .hljs and .hljs-* classes; we colour a common subset. */
+/* -------------------------------------------------------------------------- */
+.markdown .hljs {
+  color: theme("colors.zinc.800");
+  background: transparent;
+}
+.markdown .hljs-comment,
+.markdown .hljs-quote {
+  color: theme("colors.zinc.400");
+  font-style: italic;
+}
+.markdown .hljs-keyword,
+.markdown .hljs-selector-tag,
+.markdown .hljs-literal,
+.markdown .hljs-doctag {
+  color: #7c3aed;
+}
+.markdown .hljs-string,
+.markdown .hljs-regexp,
+.markdown .hljs-addition,
+.markdown .hljs-meta-string {
+  color: #059669;
+}
+.markdown .hljs-number,
+.markdown .hljs-symbol,
+.markdown .hljs-bullet,
+.markdown .hljs-link {
+  color: #d97706;
+}
+.markdown .hljs-title,
+.markdown .hljs-title.function_,
+.markdown .hljs-section {
+  color: theme("colors.blue.600");
+}
+.markdown .hljs-name,
+.markdown .hljs-tag,
+.markdown .hljs-selector-id,
+.markdown .hljs-selector-class {
+  color: #dc2626;
+}
+.markdown .hljs-built_in,
+.markdown .hljs-type,
+.markdown .hljs-class .hljs-title {
+  color: #0891b2;
+}
+.markdown .hljs-attr,
+.markdown .hljs-attribute,
+.markdown .hljs-variable,
+.markdown .hljs-template-variable,
+.markdown .hljs-params {
+  color: #b45309;
+}
+.markdown .hljs-meta {
+  color: theme("colors.zinc.500");
+}
+.markdown .hljs-emphasis {
+  font-style: italic;
+}
+.markdown .hljs-strong {
+  font-weight: 600;
+}
+
+.dark .markdown .hljs {
+  color: theme("colors.zinc.100");
+}
+.dark .markdown .hljs-comment,
+.dark .markdown .hljs-quote {
+  color: theme("colors.zinc.500");
+}
+.dark .markdown .hljs-keyword,
+.dark .markdown .hljs-selector-tag,
+.dark .markdown .hljs-literal,
+.dark .markdown .hljs-doctag {
+  color: #c4b5fd;
+}
+.dark .markdown .hljs-string,
+.dark .markdown .hljs-regexp,
+.dark .markdown .hljs-addition,
+.dark .markdown .hljs-meta-string {
+  color: #6ee7b7;
+}
+.dark .markdown .hljs-number,
+.dark .markdown .hljs-symbol,
+.dark .markdown .hljs-bullet,
+.dark .markdown .hljs-link {
+  color: #fcd34d;
+}
+.dark .markdown .hljs-title,
+.dark .markdown .hljs-title.function_,
+.dark .markdown .hljs-section {
+  color: #93c5fd;
+}
+.dark .markdown .hljs-name,
+.dark .markdown .hljs-tag,
+.dark .markdown .hljs-selector-id,
+.dark .markdown .hljs-selector-class {
+  color: #fca5a5;
+}
+.dark .markdown .hljs-built_in,
+.dark .markdown .hljs-type,
+.dark .markdown .hljs-class .hljs-title {
+  color: #67e8f9;
+}
+.dark .markdown .hljs-attr,
+.dark .markdown .hljs-attribute,
+.dark .markdown .hljs-variable,
+.dark .markdown .hljs-template-variable,
+.dark .markdown .hljs-params {
+  color: #fdba74;
+}
+.dark .markdown .hljs-meta {
+  color: theme("colors.zinc.400");
+}
